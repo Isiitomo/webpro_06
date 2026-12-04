@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手情報の編集</title>
+</head>
+<body>
+  <h1>選手情報の編集</h1>
+  <form action="/baseballplayers/update/<%= data.id %>" method="post">
+    <p>ポジション：<input type="text" name="position" value="<%= data.position %>"></p>
+    <p>選手名：<input type="text" name="name" value="<%= data.name %>"></p>
+    <p>タイプ：
+      <select name="type">
+        <option value="バッター" <%= data.type === "バッター" ? "selected" : "" %>>バッター</option>
+        <option value="ピッチャー" <%= data.type === "ピッチャー" ? "selected" : "" %>>ピッチャー</option>
+      </select>
+    </p>
+    <p>生涯打率：<input type="text" name="syougaiDatsuritsu" value="<%= data.syougaiDatsuritsu %>"></p>
+    <p>生涯本塁打：<input type="text" name="syougaiHR" value="<%= data.syougaiHR %>"></p>
+    <p>投打：<input type="text" name="touda" value="<%= data.touda %>"></p>
+    <p>生涯防御率：<input type="text" name="syougaiBougyoritsu" value="<%= data.syougaiBougyoritsu %>"></p>
+    <p>移籍：<input type="text" name="iten" value="<%= data.iten %>"></p>
+    <button type="submit">更新</button>
+  </form>
+  <p><a href="/baseballplayers/<%= data.id %>">詳細画面に戻る</a></p>
+</body>
+</html>

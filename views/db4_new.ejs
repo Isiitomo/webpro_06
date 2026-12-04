@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手登録</title>
+</head>
+<body>
+  <h1>新しい選手を登録</h1>
+
+  <form action="/baseballplayers" method="post">
+    <p>ポジション：<input type="text" name="position"></p>
+    <p>選手名：<input type="text" name="name"></p>
+    <p>タイプ：
+      <select name="type">
+        <option value="バッター">バッター</option>
+        <option value="ピッチャー">ピッチャー</option>
+      </select>
+    </p>
+    <p>生涯打率：<input type="text" name="syougaiDatsuritsu"></p>
+    <p>生涯本塁打：<input type="text" name="syougaiHR"></p>
+    <p>投打：<input type="text" name="touda"></p>
+    <p>生涯防御率：<input type="text" name="syougaiBougyoritsu"></p>
+    <p>移籍：<input type="text" name="iten"></p>
+    <button type="submit">登録</button>
+  </form>
+
+  <p><a href="/baseballplayers">選手一覧に戻る</a></p>
+</body>
+</html>
