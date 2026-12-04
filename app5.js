@@ -97,14 +97,14 @@ app.post("/keiyo2/update/:number", (req, res) => {
 
 
 let soccerplayers = [
-  { id: 1, position: "GK", name: "ジャンルイジ・ブッフォン", club: "引退", country: "イタリア", foot: "右足" },
-  { id: 2, position: "LSB", name: "ジャンルカ・ザンブロッタ", club: "引退", country: "イタリア", foot: "両足" },
-  { id: 3, position: "CB", name: "リリアン・テュラム", club: "引退", country: "フランス", foot: "右足" },
-  { id: 4, position: "CB", name: "リオ・ファーディナンド", club: "引退", country: "イングランド", foot: "右足" },
-  { id: 5, position: "RSB", name: "アルベルト・フェレール", club: "引退", country: "スペイン", foot: "右足" },
-  { id: 6, position: "DMF", name: "ロドリ", club: "マンチェスター・シティ", country: "スペイン", foot: "右足" },
-  { id: 7, position: "CMF", name: "パトリック・ヴィエラ", club: "引退", country: "フランス", foot: "右足" },
-  { id: 8, position: "CF", name: "ズラタン・イブラヒモビッチ", club: "引退", country: "スウェーデン", foot: "右足" },
+  { id: 1, position: "GK", name: "ジャンルイジ・ブッフォン", club: "ユベントス", country: "イタリア", foot: "右足" },
+  { id: 2, position: "LSB", name: "ジャンルカ・ザンブロッタ", club: "ユベントス", country: "イタリア", foot: "両足" },
+  { id: 3, position: "CB", name: "リリアン・テュラム", club: "パルマ", country: "フランス", foot: "右足" },
+  { id: 4, position: "CB", name: "リオ・ファーディナンド", club: "マンチェスター・ユナイテッド", country: "イングランド", foot: "右足" },
+  { id: 5, position: "RSB", name: "アルベルト・フェレール", club: "バルセロナ", country: "スペイン", foot: "右足" },
+  { id: 6, position: "CMF", name: "ロドリ", club: "バルセロナ", country: "スペイン", foot: "右足" },
+  { id: 7, position: "DMF", name: "パトリック・ヴィエラ", club: "アーセナル", country: "フランス", foot: "右足" },
+  { id: 8, position: "CF", name: "ズラタン・イブラヒモビッチ", club: "パリ・サンジェルマンFC", country: "スウェーデン", foot: "右足" },
   { id: 9, position: "ST", name: "ハリー・ケイン", club: "バイエルン・ミュンヘン", country: "イングランド", foot: "右足" },
   { id: 10, position: "CF", name: "キリアン・エムバペ", club: "レアル・マドリード", country: "フランス", foot: "右足" },
   { id: 11, position: "ST", name: "リオネル・メッシ", club: "インテル・マイアミ", country: "アルゼンチン", foot: "左足" }
@@ -119,6 +119,14 @@ app.get("/soccerplayers", (req, res) => {
 // Create：新規登録画面
 app.get("/soccerplayers/create", (req, res) => {
   res.render('db3_new');
+});
+
+app.get("/soccerplayers/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  soccerplayers.splice( req.params.number, 1 );
+  res.redirect('/soccerplayers' );
 });
 
 // Create：新規登録処理
