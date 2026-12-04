@@ -187,15 +187,86 @@ let baseballplayers = [
   { id: 9, position: "ピッチャー", name: "黒田博樹", type: "ピッチャー", syougaiDatsuritsu: "-", syougaiHR: "-", touda: "右投右打", syougaiBougyoritsu: "3.55", iten: "広島東洋カープ → ロサンゼルス・ドジャース → ニューヨーク・ヤンキース → 広島東洋カープ" }
 ];
 
+// 番号(1始まり)から配列のインデックスを求める。存在しなければ -1
+function getIndex(list, number) {
+  const index = Number(number) - 1;
+  if (!Number.isInteger(index) || index < 0 || index >= list.length) return -1;
+  return index;
+}
+
+// 削除後に id を 1,2,3... と振り直す（id と配列位置を常に一致させる）
+function renumber(list) {
+  list.forEach((item, i) => { item.id = i + 1; });
+}
+
+// Read：一覧
 app.get("/baseballplayers", (req, res) => {
   res.render('db4', { data: baseballplayers });
 });
 
+// Create：新規登録画面
+app.get("/baseballplayers/create", (req, res) => {
+  res.render('db4_new');
+});
+
+// Create：新規登録処理
+app.post("/baseballplayers", (req, res) => {
+  baseballplayers.push({
+    id: baseballplayers.length + 1,
+    position: req.body.position,
+    name: req.body.name,
+    type: req.body.type,
+    syougaiDatsuritsu: req.body.syougaiDatsuritsu,
+    syougaiHR: req.body.syougaiHR,
+    touda: req.body.touda,
+    syougaiBougyoritsu: req.body.syougaiBougyoritsu,
+    iten: req.body.iten
+  });
+  console.log(baseballplayers);
+  res.redirect('/baseballplayers');
+});
+
+// Read：詳細表示
 app.get("/baseballplayers/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = baseballplayers[ number -1 ];
-  res.render('db4_detail', {data: detail} );
+  const index = getIndex(baseballplayers, number);
+  if (index < 0) return res.status(404).send('該当する選手がいません');
+  res.render('db4_detail', { id: number, data: baseballplayers[index] });
+});
+
+// Update：編集画面
+app.get("/baseballplayers/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const index = getIndex(baseballplayers, number);
+  if (index < 0) return res.status(404).send('該当する選手がいません');
+  res.render('db4_edit', { id: number, data: baseballplayers[index] });
+});
+
+// Update：更新処理
+app.post("/baseballplayers/update/:number", (req, res) => {
+  const index = getIndex(baseballplayers, req.params.number);
+  if (index < 0) return res.status(404).send('該当する選手がいません');
+  const p = baseballplayers[index];
+  p.position = req.body.position;
+  p.name = req.body.name;
+  p.type = req.body.type;
+  p.syougaiDatsuritsu = req.body.syougaiDatsuritsu;
+  p.syougaiHR = req.body.syougaiHR;
+  p.touda = req.body.touda;
+  p.syougaiBougyoritsu = req.body.syougaiBougyoritsu;
+  p.iten = req.body.iten;
+  console.log(baseballplayers);
+  res.redirect('/baseballplayers');
+});
+
+// Delete：削除処理
+app.post("/baseballplayers/delete/:number", (req, res) => {
+  const index = getIndex(baseballplayers, req.params.number);
+  if (index < 0) return res.status(404).send('該当する選手がいません');
+  baseballplayers.splice(index, 1);
+  renumber(baseballplayers);
+  res.redirect('/baseballplayers');
 });
 
 let movies = [
