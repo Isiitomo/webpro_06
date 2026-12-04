@@ -187,86 +187,73 @@ let baseballplayers = [
   { id: 9, position: "ピッチャー", name: "黒田博樹", type: "ピッチャー", syougaiDatsuritsu: "-", syougaiHR: "-", touda: "右投右打", syougaiBougyoritsu: "3.55", iten: "広島東洋カープ → ロサンゼルス・ドジャース → ニューヨーク・ヤンキース → 広島東洋カープ" }
 ];
 
-// 番号(1始まり)から配列のインデックスを求める。存在しなければ -1
-function getIndex(list, number) {
-  const index = Number(number) - 1;
-  if (!Number.isInteger(index) || index < 0 || index >= list.length) return -1;
-  return index;
-}
-
-// 削除後に id を 1,2,3... と振り直す（id と配列位置を常に一致させる）
-function renumber(list) {
-  list.forEach((item, i) => { item.id = i + 1; });
-}
-
-// Read：一覧
+// 一覧
 app.get("/baseballplayers", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   res.render('db4', { data: baseballplayers });
 });
 
-// Create：新規登録画面
+// Create
 app.get("/baseballplayers/create", (req, res) => {
-  res.render('db4_new');
+  res.redirect('/public/db4_new.html');
 });
 
-// Create：新規登録処理
-app.post("/baseballplayers", (req, res) => {
-  baseballplayers.push({
-    id: baseballplayers.length + 1,
-    position: req.body.position,
-    name: req.body.name,
-    type: req.body.type,
-    syougaiDatsuritsu: req.body.syougaiDatsuritsu,
-    syougaiHR: req.body.syougaiHR,
-    touda: req.body.touda,
-    syougaiBougyoritsu: req.body.syougaiBougyoritsu,
-    iten: req.body.iten
-  });
-  console.log(baseballplayers);
-  res.redirect('/baseballplayers');
-});
-
-// Read：詳細表示
+// Read
 app.get("/baseballplayers/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const index = getIndex(baseballplayers, number);
-  if (index < 0) return res.status(404).send('該当する選手がいません');
-  res.render('db4_detail', { id: number, data: baseballplayers[index] });
+  const detail = baseballplayers[ number ];
+  res.render('db4_detail', {id: number, data: detail} );
 });
 
-// Update：編集画面
+// Delete
+app.get("/baseballplayers/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  baseballplayers.splice( req.params.number, 1 );
+  res.redirect('/baseballplayers' );
+});
+
+// Create
+app.post("/baseballplayers", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = baseballplayers.length + 1;
+  const position = req.body.position;
+  const name = req.body.name;
+  const type = req.body.type;
+  const syougaiDatsuritsu = req.body.syougaiDatsuritsu;
+  const syougaiHR = req.body.syougaiHR;
+  const touda = req.body.touda;
+  const syougaiBougyoritsu = req.body.syougaiBougyoritsu;
+  const iten = req.body.iten;
+  baseballplayers.push( { id: id, position: position, name: name, type: type, syougaiDatsuritsu: syougaiDatsuritsu, syougaiHR: syougaiHR, touda: touda, syougaiBougyoritsu: syougaiBougyoritsu, iten: iten } );
+  console.log( baseballplayers );
+  res.render('db4', {data: baseballplayers} );
+});
+
+// Edit
 app.get("/baseballplayers/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const index = getIndex(baseballplayers, number);
-  if (index < 0) return res.status(404).send('該当する選手がいません');
-  res.render('db4_edit', { id: number, data: baseballplayers[index] });
+  const detail = baseballplayers[ number ];
+  res.render('db4_edit', {id: number, data: detail} );
 });
 
-// Update：更新処理
+// Update
 app.post("/baseballplayers/update/:number", (req, res) => {
-  const index = getIndex(baseballplayers, req.params.number);
-  if (index < 0) return res.status(404).send('該当する選手がいません');
-  const p = baseballplayers[index];
-  p.position = req.body.position;
-  p.name = req.body.name;
-  p.type = req.body.type;
-  p.syougaiDatsuritsu = req.body.syougaiDatsuritsu;
-  p.syougaiHR = req.body.syougaiHR;
-  p.touda = req.body.touda;
-  p.syougaiBougyoritsu = req.body.syougaiBougyoritsu;
-  p.iten = req.body.iten;
-  console.log(baseballplayers);
-  res.redirect('/baseballplayers');
-});
-
-// Delete：削除処理
-app.post("/baseballplayers/delete/:number", (req, res) => {
-  const index = getIndex(baseballplayers, req.params.number);
-  if (index < 0) return res.status(404).send('該当する選手がいません');
-  baseballplayers.splice(index, 1);
-  renumber(baseballplayers);
-  res.redirect('/baseballplayers');
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  baseballplayers[req.params.number].position = req.body.position;
+  baseballplayers[req.params.number].name = req.body.name;
+  baseballplayers[req.params.number].type = req.body.type;
+  baseballplayers[req.params.number].syougaiDatsuritsu = req.body.syougaiDatsuritsu;
+  baseballplayers[req.params.number].syougaiHR = req.body.syougaiHR;
+  baseballplayers[req.params.number].touda = req.body.touda;
+  baseballplayers[req.params.number].syougaiBougyoritsu = req.body.syougaiBougyoritsu;
+  baseballplayers[req.params.number].iten = req.body.iten;
+  console.log( baseballplayers );
+  res.redirect('/baseballplayers' );
 });
 
 let movies = [
@@ -280,14 +267,69 @@ let movies = [
   { id: 8, title: "クレヨンしんちゃん 嵐を呼ぶ アッパレ！戦国大合戦", year: 2002, genre: "アニメ・コメディ・時代劇", cast: "矢島晶子、屋良有作、小林愛、ならはしみき、藤原啓治", story: "突然戦国時代にタイムスリップしたしんのすけは、侍の井尻又兵衛を助ける。春日城を舞台に、しんのすけたちの活躍と戦国時代の人々との交流を描く。", similar: "クレヨンしんちゃん 嵐を呼ぶ モーレツ！オトナ帝国の逆襲" }
 ];
 
+// 一覧
 app.get("/movies", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   res.render('db5', { data: movies });
 });
 
+// Create
+app.get("/movies/create", (req, res) => {
+  res.redirect('/public/db5_new.html');
+});
+
+// Read
 app.get("/movies/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = movies[number - 1];
-  res.render('db5_detail', { data: detail });
+  const detail = movies[ number ];
+  res.render('db5_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/movies/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  movies.splice( req.params.number, 1 );
+  res.redirect('/movies' );
+});
+
+// Create
+app.post("/movies", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = movies.length + 1;
+  const title = req.body.title;
+  const year = req.body.year;
+  const genre = req.body.genre;
+  const cast = req.body.cast;
+  const story = req.body.story;
+  const similar = req.body.similar;
+  movies.push( { id: id, title: title, year: year, genre: genre, cast: cast, story: story, similar: similar } );
+  console.log( movies );
+  res.render('db5', {data: movies} );
+});
+
+// Edit
+app.get("/movies/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = movies[ number ];
+  res.render('db5_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/movies/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  movies[req.params.number].title = req.body.title;
+  movies[req.params.number].year = req.body.year;
+  movies[req.params.number].genre = req.body.genre;
+  movies[req.params.number].cast = req.body.cast;
+  movies[req.params.number].story = req.body.story;
+  movies[req.params.number].similar = req.body.similar;
+  console.log( movies );
+  res.redirect('/movies' );
 });
 
 app.get("/hello1", (req, res) => {

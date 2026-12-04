@@ -7,9 +7,9 @@
 <body>
   <h1>新しい選手を登録</h1>
 
-  <form action="/baseballplayers" method="post">
-    <p>ポジション：<input type="text" name="position"></p>
-    <p>選手名：<input type="text" name="name"></p>
+  <form action="/baseballplayers" method="POST">
+    <p>ポジション：<input type="text" name="position" required></p>
+    <p>選手名：<input type="text" name="name" required></p>
     <p>タイプ：
       <select name="type">
         <option value="バッター">バッター</option>

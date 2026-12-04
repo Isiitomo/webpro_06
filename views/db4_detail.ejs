@@ -44,11 +44,8 @@
       <td><%= data.iten %></td>
     </tr>
   </table>
-
-  <p><a href="/baseballplayers/edit/<%= data.id %>">選手情報を編集する</a></p>
-  <form action="/baseballplayers/delete/<%= data.id %>" method="post">
-    <button type="submit">選手を削除する</button>
-  </form>
+  <p><a href="/baseballplayers/edit/<%= id %>">選手情報を編集する</a></p>
+  <p><a href="/baseballplayers/delete/<%= id %>">選手を削除する</a></p>
   <p><a href="/baseballplayers">選手一覧に戻る</a></p>
 </body>
 </html>

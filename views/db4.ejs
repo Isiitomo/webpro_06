@@ -14,14 +14,16 @@
       <th>選手名</th>
     </tr>
 
+    <% let number = 0 %>
     <% for (let item of data) { %>
       <tr>
         <td><%= item.id %></td>
         <td><%= item.position %></td>
         <td>
-          <a href="/baseballplayers/<%= item.id %>"><%= item.name %></a>
+          <a href="/baseballplayers/<%= number %>"><%= item.name %></a>
         </td>
       </tr>
+      <% number += 1 %>
     <% } %>
   </table>
   <p><a href="/baseballplayers/create">新しい選手を登録する</a></p>
