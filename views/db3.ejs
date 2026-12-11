@@ -16,14 +16,16 @@
       </tr>
     </thead>
     <tbody>
+      <% let number = 0 %>
       <% for (let item of data) { %>
         <tr>
           <td><%= item.id %></td>
           <td><%= item.position %></td>
           <td>
-            <a href="/soccerplayers/<%= item.id %>"><%= item.name %></a>
+            <a href="/soccerplayers/<%= number %>"><%= item.name %></a>
           </td>
         </tr>
+        <% number += 1 %>
       <% } %>
     </tbody>
   </table>

@@ -97,30 +97,40 @@ app.post("/keiyo2/update/:number", (req, res) => {
 
 
 let soccerplayers = [
-  { id: 1, position: "GK", name: "ジャンルイジ・ブッフォン", club: "ユベントス", country: "イタリア", foot: "右足" },
-  { id: 2, position: "LSB", name: "ジャンルカ・ザンブロッタ", club: "ユベントス", country: "イタリア", foot: "両足" },
-  { id: 3, position: "CB", name: "リリアン・テュラム", club: "パルマ", country: "フランス", foot: "右足" },
-  { id: 4, position: "CB", name: "リオ・ファーディナンド", club: "マンチェスター・ユナイテッド", country: "イングランド", foot: "右足" },
-  { id: 5, position: "RSB", name: "アルベルト・フェレール", club: "バルセロナ", country: "スペイン", foot: "右足" },
-  { id: 6, position: "CMF", name: "ロドリ", club: "バルセロナ", country: "スペイン", foot: "右足" },
-  { id: 7, position: "DMF", name: "パトリック・ヴィエラ", club: "アーセナル", country: "フランス", foot: "右足" },
-  { id: 8, position: "CF", name: "ズラタン・イブラヒモビッチ", club: "パリ・サンジェルマンFC", country: "スウェーデン", foot: "右足" },
+  { id: 1, position: "GK", name: "ジャンルイジ・ブッフォン", club: "引退", country: "イタリア", foot: "右足" },
+  { id: 2, position: "LSB", name: "ジャンルカ・ザンブロッタ", club: "引退", country: "イタリア", foot: "両足" },
+  { id: 3, position: "CB", name: "リリアン・テュラム", club: "引退", country: "フランス", foot: "右足" },
+  { id: 4, position: "CB", name: "リオ・ファーディナンド", club: "引退", country: "イングランド", foot: "右足" },
+  { id: 5, position: "RSB", name: "アルベルト・フェレール", club: "引退", country: "スペイン", foot: "右足" },
+  { id: 6, position: "DMF", name: "ロドリ", club: "マンチェスター・シティ", country: "スペイン", foot: "右足" },
+  { id: 7, position: "CMF", name: "パトリック・ヴィエラ", club: "引退", country: "フランス", foot: "右足" },
+  { id: 8, position: "CF", name: "ズラタン・イブラヒモビッチ", club: "引退", country: "スウェーデン", foot: "右足" },
   { id: 9, position: "ST", name: "ハリー・ケイン", club: "バイエルン・ミュンヘン", country: "イングランド", foot: "右足" },
   { id: 10, position: "CF", name: "キリアン・エムバペ", club: "レアル・マドリード", country: "フランス", foot: "右足" },
   { id: 11, position: "ST", name: "リオネル・メッシ", club: "インテル・マイアミ", country: "アルゼンチン", foot: "左足" }
 ];
 
 
-// Read：一覧
+// 一覧
 app.get("/soccerplayers", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   res.render('db3', {data: soccerplayers});
 });
 
-// Create：新規登録画面
+// Create
 app.get("/soccerplayers/create", (req, res) => {
-  res.render('db3_new');
+  res.redirect('/public/db3_new.html');
 });
 
+// Read
+app.get("/soccerplayers/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = soccerplayers[ number ];
+  res.render('db3_detail', {id: number, data: detail} );
+});
+
+// Delete
 app.get("/soccerplayers/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
@@ -129,57 +139,39 @@ app.get("/soccerplayers/delete/:number", (req, res) => {
   res.redirect('/soccerplayers' );
 });
 
-// Create：新規登録処理
+// Create
 app.post("/soccerplayers", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   const id = soccerplayers.length + 1;
   const position = req.body.position;
   const name = req.body.name;
   const club = req.body.club;
   const country = req.body.country;
   const foot = req.body.foot;
-
-  soccerplayers.push({
-    id: id,
-    position: position,
-    name: name,
-    club: club,
-    country: country,
-    foot: foot
-  });
-
-  console.log(soccerplayers);
-  res.redirect('/soccerplayers');
+  soccerplayers.push( { id: id, position: position, name: name, club: club, country: country, foot: foot } );
+  console.log( soccerplayers );
+  res.render('db3', {data: soccerplayers} );
 });
 
-// Read：詳細表示
-app.get("/soccerplayers/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = soccerplayers[number - 1];
-  res.render('db3_detail', {data: detail});
-});
-
-// Update：編集画面
+// Edit
 app.get("/soccerplayers/edit/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
-  const detail = soccerplayers[number - 1];
-  res.render('db3_edit', {id: number, data: detail});
+  const detail = soccerplayers[ number ];
+  res.render('db3_edit', {id: number, data: detail} );
 });
 
-// Update：更新処理
+// Update
 app.post("/soccerplayers/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-
-  soccerplayers[number - 1].position = req.body.position;
-  soccerplayers[number - 1].name = req.body.name;
-  soccerplayers[number - 1].club = req.body.club;
-  soccerplayers[number - 1].country = req.body.country;
-  soccerplayers[number - 1].foot = req.body.foot;
-
-  console.log(soccerplayers);
-  res.redirect('/soccerplayers');
+  soccerplayers[req.params.number].position = req.body.position;
+  soccerplayers[req.params.number].name = req.body.name;
+  soccerplayers[req.params.number].club = req.body.club;
+  soccerplayers[req.params.number].country = req.body.country;
+  soccerplayers[req.params.number].foot = req.body.foot;
+  console.log( soccerplayers );
+  res.redirect('/soccerplayers' );
 });
 
 
