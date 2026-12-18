@@ -16,11 +16,13 @@
     <% for (let item of data) { %>
       <tr>
         <td><%= item.id %></td>
-        <td><a href="/movies/<%= item.id %>"><%= item.title %></a></td>
+        <td><a href="/movies/<%= number %>"><%= item.title %></a></td>
         <td><%= item.year %>年</td>
         <td><%= item.genre %></td>
       </tr>
+      <% number += 1 %>
     <% } %>
   </table>
+  <p><a href="/movies/create">新しい映画を登録する</a></p>
 </body>
 </html>
