@@ -14,7 +14,7 @@
 
 項目 | 内容
 -|-
-Node.js | v22.23.5（Linux）
+Node.js | v26.12.1（macOS）
 Express | 4.22.3（`package.json`の指定は`^4.22.3`）
 EJS | 3.1.10（`package.json`の指定は`^3.1.10`）
 Webブラウザ | Google Chrome，Safari，Microsoft Edge，Firefoxなど
