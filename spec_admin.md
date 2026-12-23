@@ -34,13 +34,13 @@ Node.jsと同時に`npm`もインストールされる．データベースは�
 3. ソースコードを入手する．GitHubのリポジトリから，次のコマンドで取得する．ZIPファイルをダウンロードして展開してもよい．
 
    ```text
-   $ git clone リポジトリのURL
+   $ git clone https://github.com/Isiitomo/webpro_06.git
    ```
 
 4. 取得したフォルダ（`app5.js`があるフォルダ）に移動する．
 
    ```text
-   $ cd フォルダ名
+   $ cd webpro_06
    ```
 
 5. 必要なパッケージをインストールする．使用するパッケージは，`express`と`ejs`の2つである．
