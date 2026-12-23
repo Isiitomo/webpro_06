@@ -214,7 +214,7 @@ $ curl -i http://localhost:8080/soccerplayers/delete/0
 - 削除をGETで行うため，URLにアクセスするだけで削除される．
 - データは変数内に保存しているため，サーバを再起動すると初期状態に戻る．
 
-##　関連情報
+## 関連情報
 
 - 開発者向け仕様書（野球選手）：[spec_baseballplayers.md](spec_baseballplayers.md)
 - 開発者向け仕様書（映画）：[movies.md](movies.md)

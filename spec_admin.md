@@ -15,8 +15,8 @@
 項目 | 内容
 -|-
 Node.js | v22.23.5（Linux）
-Express | 5.3.0，4.22.3（どちらでも動作する）
-EJS | 7.0.2
+Express | 4.22.3（`package.json`の指定は`^4.22.3`）
+EJS | 3.1.10（`package.json`の指定は`^3.1.10`）
 Webブラウザ | Google Chrome，Safari，Microsoft Edge，Firefoxなど
 
 Node.jsと同時に`npm`もインストールされる．データベースは使用しないため，他のソフトウェアは不要である．
@@ -43,10 +43,10 @@ Node.jsと同時に`npm`もインストールされる．データベースは�
    $ cd webpro_06
    ```
 
-5. 必要なパッケージをインストールする．使用するパッケージは，`express`と`ejs`の2つである．
+5. 必要なパッケージをインストールする．必要なパッケージは`package.json`に書かれているので，次のコマンドで，まとめてインストールできる．
 
    ```text
-   $ npm install express ejs
+   $ npm install
    ```
 
 6. 次のファイルがそろっていることを確認する．
@@ -106,7 +106,7 @@ app.listen(8080, () => console.log("Example app listening on port 8080!"));
 
 症状 | 原因 | 対処
 -|-|-
-`Error: Cannot find module 'express'`（または`'ejs'`） | パッケージをインストールしていない．または，別のフォルダで実行している | `app5.js`があるフォルダで，`npm install express ejs`を実行する
+`Error: Cannot find module 'express'`（または`'ejs'`） | パッケージをインストールしていない．または，別のフォルダで実行している | `app5.js`があるフォルダで，`npm install`を実行する
 `Error: Cannot find module '…/app5.js'` | `app5.js`がないフォルダで実行している | `app5.js`があるフォルダに移動してから，もう一度実行する
 `command not found: node`（Windowsでは`'node' は，内部コマンドまたは外部コマンド…`） | Node.jsがインストールされていない．または，インストール後にターミナルを開き直していない | Node.jsをインストールし，ターミナルを開き直す
 `Error: listen EADDRINUSE: address already in use`（Express 4の場合） | ポート8080を，すでに別のプログラムが使っている | 下の「ポート8080が使用中の場合」を参照する
