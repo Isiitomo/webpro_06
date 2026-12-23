@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>映画情報の編集</title>
+</head>
+<body>
+  <h1>映画情報の編集</h1>
+
+  <form action="/movies/update/<%= id %>" method="post">
+    <p>映画タイトル：<input type="text" name="title" value="<%= data.title %>"></p>
+    <p>公開年：<input type="text" name="year" value="<%= data.year %>"></p>
+    <p>ジャンル：<input type="text" name="genre" value="<%= data.genre %>"></p>
+    <p>出演者：<input type="text" name="cast" value="<%= data.cast %>"></p>
+    <p>あらすじ：<input type="text" name="story" value="<%= data.story %>"></p>
+    <p>似ている映画：<input type="text" name="similar" value="<%= data.similar %>"></p>
+    <button type="submit">更新</button>
+  </form>
+
+  <p><a href="/movies/<%= id %>">詳細画面に戻る</a></p>
+</body>
+</html>
