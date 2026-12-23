@@ -217,3 +217,11 @@ $ curl -i http://localhost:8080/baseballplayers/delete/0
 - 登録時に`id`を`配列の長さ + 1`で付けるため，削除後に登録すると`id`が重複する場合がある．
 - 削除をGETで行うため，URLにアクセスするだけで削除される．
 - データは変数内に保存しているため，サーバを再起動すると初期状態に戻る．
+
+## 関連情報
+
+- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
+- 開発者向け仕様書（映画）：[movies.md](movies.md)
+- 管理者向け仕様書：[spec_admin.md](spec_admin.md)
+- 利用者向け仕様書：[spec_user_soccerplayers.md](spec_user_soccerplayers.md)
+- ソースコード：<https://github.com/Isiitomo/webpro_06>

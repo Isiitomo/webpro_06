@@ -110,7 +110,7 @@ keiyo2と異なる点とその理由を以下に示す．
 ```mermaid
 stateDiagram-v2
     [*] --> 一覧表示
-    一覧表示 --> 詳細表示: 選手名からリンク
+    一覧表示 --> 詳細表示: 映画タイトルからリンク
     詳細表示 --> 編集画面: 編集リンク
     編集画面 --> 更新処理: 更新ボタン
     更新処理 --> 一覧表示: リダイレクト
@@ -214,3 +214,11 @@ $ curl -i http://localhost:8080/movies/delete/0
 - 登録時に`id`を`配列の長さ + 1`で付けるため，削除後に登録すると`id`が重複する場合がある．
 - 削除をGETで行うため，URLにアクセスするだけで削除される．
 - データは変数内に保存しているため，サーバを再起動すると初期状態に戻る．
+
+## 関連情報
+
+- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
+- 開発者向け仕様書（野球選手）：[spec_baseballplayers.md](spec_baseballplayers.md)
+- 管理者向け仕様書：[spec_admin.md](spec_admin.md)
+- 利用者向け仕様書：[spec_user_soccerplayers.md](spec_user_soccerplayers.md)
+- ソースコード：<https://github.com/Isiitomo/webpro_06>

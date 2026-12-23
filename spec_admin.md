@@ -147,12 +147,10 @@ Windows | `netstat -ano \| findstr :8080` | `taskkill /PID 番号 /F`
 入力内容を検証していない | 空欄のままでも登録できる．入力した値は，すべて文字列として保存される | 利用者に，すべての項目を入力するよう案内する
 ログインがなく，誰でも変更できる | 削除は，リンクを開くだけで実行される．確認の画面もない | 信頼できる人だけが使えるネットワークで運用する
 
-### 演習用ページの不具合
+## 関連情報
 
-`app5.js`に含まれる演習用のページには，次の不具合がある．
-
-ページ | 内容
--|-
-`/keiyo` | `res.re`は`res.render`の書き間違いで，`TypeError: res.re is not a function`というエラーになる
-`/omikuji1`，`/omikuji2` | サイコロの目が3〜6のとき，運勢が空欄になる（「今日の運勢はです」と表示される）
-`/janken` | 勝敗の判定が未実装で，常に「勝ち」になる
+- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
+- 開発者向け仕様書（野球選手）：[spec_baseballplayers.md](spec_baseballplayers.md)
+- 開発者向け仕様書（映画）：[movies.md](movies.md)
+- 利用者向け仕様書：[spec_user_soccerplayers.md](spec_user_soccerplayers.md)
+- ソースコード：<https://github.com/Isiitomo/webpro_06>

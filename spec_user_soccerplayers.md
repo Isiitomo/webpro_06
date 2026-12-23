@@ -160,3 +160,11 @@ IDは目安の番号である．選手を削除すると，途中の番号が抜
 5. 一覧画面が表示される．変更した選手の名前をクリックすると，変更後の内容を確認できる．
 
 変更せずに戻りたい場合は，「詳細画面に戻る」をクリックする．入力項目の内容は，「データ追加」の「入力項目の説明」と同じである．
+
+## 関連情報
+
+- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
+- 開発者向け仕様書（野球選手）：[spec_baseballplayers.md](spec_baseballplayers.md)
+- 開発者向け仕様書（映画）：[movies.md](movies.md)
+- 管理者向け仕様書：[spec_admin.md](spec_admin.md)
+- ソースコード：<https://github.com/Isiitomo/webpro_06>
