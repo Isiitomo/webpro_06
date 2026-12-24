@@ -163,8 +163,8 @@ IDは目安の番号である．選手を削除すると，途中の番号が抜
 
 ## 関連情報
 
-- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
+- 開発者向け仕様書（サッカー選手）：[spec_soccer.md](spec_soccer.md)
 - 開発者向け仕様書（野球選手）：[spec_baseballplayers.md](spec_baseballplayers.md)
-- 開発者向け仕様書（映画）：[movies.md](movies.md)
+- 開発者向け仕様書（映画）：[spec_movies.md](spec_movies.md)
 - 管理者向け仕様書：[spec_admin.md](spec_admin.md)
 - ソースコード：<https://github.com/Isiitomo/webpro_06>

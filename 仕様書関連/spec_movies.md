@@ -217,7 +217,7 @@ $ curl -i http://localhost:8080/movies/delete/0
 
 ## 関連情報
 
-- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
+- 開発者向け仕様書（サッカー選手）：[spec_soccer.md](spec_soccer.md)
 - 開発者向け仕様書（野球選手）：[spec_baseballplayers.md](spec_baseballplayers.md)
 - 管理者向け仕様書：[spec_admin.md](spec_admin.md)
 - 利用者向け仕様書：[spec_user_soccerplayers.md](spec_user_soccerplayers.md)

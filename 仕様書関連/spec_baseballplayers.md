@@ -220,8 +220,8 @@ $ curl -i http://localhost:8080/baseballplayers/delete/0
 
 ## 関連情報
 
-- 開発者向け仕様書（サッカー選手）：[soccer.md](soccer.md)
-- 開発者向け仕様書（映画）：[movies.md](movies.md)
+- 開発者向け仕様書（サッカー選手）：[spec_soccer.md](spec_soccer.md)
+- 開発者向け仕様書（映画）：[spec_movies.md](spec_movies.md)
 - 管理者向け仕様書：[spec_admin.md](spec_admin.md)
 - 利用者向け仕様書：[spec_user_soccerplayers.md](spec_user_soccerplayers.md)
 - ソースコード：<https://github.com/Isiitomo/webpro_06>
