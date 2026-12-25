@@ -49,7 +49,7 @@ $ node app5.js
 `id` | 数値 | 登録時に自動で付ける番号（`配列の長さ + 1`） | `1`
 `position` | 文字列 | ポジション | `GK`
 `name` | 文字列 | 選手名 | `ロドリ`
-`club` | 文字列 | 所属クラブ．引退した選手は`引退` | `マンチェスター・シティ`
+`club` | 文字列 | 所属クラブ | `マンチェスター・シティ`
 `country` | 文字列 | 出身国 | `スペイン`
 `foot` | 文字列 | 利き足 | `右足`
 
@@ -81,26 +81,15 @@ $ node app5.js
 
 `/soccerplayers/create`は`/soccerplayers/:number`より先に定義すること．順序を逆にすると，`create`が番号として扱われて正しく動作しない．
 
-### keiyo2との対応
-
-京葉線データベースアプリ（keiyo2）と，リソース名とページ遷移を統一している．
-
-機能 | keiyo2 | 本システム
--|-|-
-一覧 | `GET /keiyo2` | `GET /soccerplayers`
-新規登録 | `GET /keiyo2/create` | `GET /soccerplayers/create`
-詳細表示 | `GET /keiyo2/:number` | `GET /soccerplayers/:number`
-削除 | `GET /keiyo2/delete/:number` | `GET /soccerplayers/delete/:number`
-新規登録処理 | `POST /keiyo2` | `POST /soccerplayers`
-編集 | `GET /keiyo2/edit/:number` | `GET /soccerplayers/edit/:number`
-更新処理 | `POST /keiyo2/update/:number` | `POST /soccerplayers/update/:number`
-
-### keiyo2と異なる点
-
-keiyo2と異なる点とその理由を以下に示す．
-
-1. 編集フォームの送信先に，`data.id - 1`ではなく，ルートから渡される`id`（添字）を使用している．データを削除すると`id`と添字が一致しなくなり，別のデータを更新してしまうためである．
-1. 削除を実行するリンクは，詳細表示のページに置いている．keiyo2では置き場所が指定されておらず，各システムで決めてよいため．
+### 統一した操作に関する説明
+ 
+一覧，詳細表示，新規登録，編集，削除の画面構成とページ遷移，リソース名の付け方，登録と更新のフォームでPOSTを使用する点は，野球選手と映画のシステムと共通している．異なるのは，リソース名の先頭（`/soccerplayers`，`/baseballplayers`，`/movies`）と，次の点である．
+ 
+- リソース名の先頭は`/soccerplayers`である．扱うデータがサッカー選手であることが，URLから分かるようにするためである．
+- 項目は，ポジション，所属クラブ，出身国，利き足などである．フォーメーションを考えるときに必要な情報を持たせるためである．
+- 一覧にはポジションと選手名を表示する．どの位置の選手かを，詳細画面を開かずに分かるようにするためである．
+ 
+詳細表示のID表示については，サッカー選手だけがIDを表示し，野球選手と映画は表示しない．これは各システムを実装したときの違いであり，統一できない技術的な理由があるわけではない．画面の操作にはIDを使わないため，動作には影響しない．統一する場合は，表示の有無をそろえる必要がある．
 
 ## ページ遷移
 
